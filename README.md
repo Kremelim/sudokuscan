@@ -14,6 +14,29 @@ solution is drawn on the photograph (B2), a second homography is estimated
 from the inner grid intersections with RANSAC (B3), and the puzzle is read in
 any of the four orientations (B4). See [Bonus parts](#bonus-parts).
 
+## Visual Highlights & Classical CV Pipeline
+
+```mermaid
+flowchart LR
+    Photo["Oblique Phone Photo"] --> Harris["Harris Corner Detector + 4-Corner Selection"]
+    Harris --> Rect["Rectification Benchmark: Affine (A3, A4) vs Homography (H4 & Many-Point RANSAC HN)"]
+    Rect --> OCR["4-Orientation Detection + Cell Split + Tesseract OCR"]
+    OCR --> Solve["Backtracking Solver (10 ms) + Inverse-Homography AR Overlay"]
+```
+
+<table>
+  <tr>
+    <td align="center"><img src="report/figures/personal/bonus_ar.jpg" alt="Inverse-Homography AR Solution Overlay" /><br/><b>Inverse-Homography AR Solution Overlay (B2)</b> — Solved digits projected back onto tilted paper</td>
+    <td align="center"><img src="report/figures/personal/most_oblique.png" alt="Affine A3 vs A4 vs Homography H4 Rectification" /><br/><b>Most Oblique Angle: Affine (A3/A4) vs. Projective Homography (H4)</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="report/figures/personal/bonus_homography.png" alt="Many-Point RANSAC Homography HN" /><br/><b>Many-Point RANSAC Homography (B3)</b> — Cuts line deviation from <code>2.49 px</code> to <code>1.14 px</code></td>
+    <td align="center"><img src="report/figures/personal/model_comparison.png" alt="Model Comparison on Personal Phone Photos" /><br/><b>Personal Phone Dataset Benchmark (99.3% Cell Accuracy · 40/40 Orientation)</b></td>
+  </tr>
+</table>
+
+---
+
 ## Installation
 
 Python 3.10+ and the Tesseract OCR engine are required.
